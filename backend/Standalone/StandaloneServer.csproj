@@ -1,0 +1,31 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+    <PropertyGroup>
+        <OutputType>Exe</OutputType>
+        <TargetFramework>net8.0</TargetFramework>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <LangVersion>latest</LangVersion>
+        <Nullable>enable</Nullable>
+        <MaxLineLength>120</MaxLineLength>
+        <DefineConstants>NO_UNITY</DefineConstants>
+        <RootNamespace>DuckovWebConsole</RootNamespace>
+        <ImportDirectoryBuildProps>false</ImportDirectoryBuildProps>
+        <ImportDirectoryBuildTargets>false</ImportDirectoryBuildTargets>
+        <!-- 指定输出路径 -->
+        <OutputPath>..\build\StandaloneServer\</OutputPath>
+        <!-- 发布时复制依赖项 -->
+        <PublishDir>..\build\StandaloneServer\</PublishDir>
+        <SelfContained>true</SelfContained>
+        <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    </PropertyGroup>
+    <ItemGroup>
+        <EmbeddedResource Include="$(MSBuildThisFileDirectory)/../../Assets/**/*"/>
+        <Reference Include="$(MSBuildThisFileDirectory)/../Lib/websocket-sharp.dll"/>
+
+        <PackageReference Include="System.IO.Pipelines" Version="9.0.0"/>
+        <PackageReference Include="System.Text.Json" Version="9.0.0"/>
+
+    </ItemGroup>
+    <ItemGroup>
+        <Compile Include="$(MSBuildThisFileDirectory)/../Core/ConsoleServer.cs"/>
+    </ItemGroup>
+</Project>

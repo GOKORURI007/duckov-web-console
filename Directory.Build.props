@@ -1,0 +1,45 @@
+<Project>
+    <PropertyGroup>
+        <TargetFramework>netstandard2.1</TargetFramework>
+        <LangVersion>latest</LangVersion>
+        <Nullable>enable</Nullable>
+        <MaxLineLength>120</MaxLineLength>
+        <!-- 统一配置所有项目的输出路径 -->
+        <OutputPath>$(MSBuildThisFileDirectory)/backend/build/$(MSBuildProjectName)/bin/$(Configuration)/</OutputPath>
+        <IntermediateOutputPath>$(MSBuildThisFileDirectory)/backend/build/$(MSBuildProjectName)/obj/$(Configuration)/</IntermediateOutputPath>
+        <!-- 设置 Mod 名称 -->
+        <ModName>DuckovWebConsole</ModName>
+        <!-- 设置鸭科夫安装路径，这样编译器就能找到相关的 dll 文件 -->
+        <DuckovPath>E:/SteamLibrary/steamapps/common/Escape from Duckov</DuckovPath>
+        <ManagedPath>$(DuckovPath)/Duckov_Data/Managed</ManagedPath>
+        <!-- 设置生成的 dll 文件需要存放的路径 -->
+        <DllSaveDir>$(MSBuildThisFileDirectory)/$(ModName)/</DllSaveDir>
+        <!-- 下面这行里填写 Mod 的部署路径 -->
+        <ModDeployDir>$(DuckovPath)/Duckov_Data/Mods/$(ModName)/</ModDeployDir>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <AllDlls Include="$(ManagedPath)/*.dll"/>
+        <SystemDlls Include="$(ManagedPath)/mscorlib.dll;$(ManagedPath)/System.dll;$(ManagedPath)/System.*.dll;$(ManagedPath)/Microsoft.*.dll;$(ManagedPath)/netstandard.dll;$(ManagedPath)/WindowsBase.dll"/>
+        <Reference Include="$(MSBuildThisFileDirectory)/backend/Lib/*.dll"/>
+        <Reference Include="@(AllDlls)" Exclude="@(SystemDlls)" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <EmbeddedResource Include="$(MSBuildThisFileDirectory)/Assets/**/*"/>
+    </ItemGroup>
+
+    <Target Name="CopyDll" AfterTargets="Build">
+        <MakeDir Directories="$(DllSaveDir)"/>
+        <Copy SourceFiles="$(TargetPath)"
+              DestinationFolder="$(DllSaveDir)"
+              SkipUnchangedFiles="true"/>
+        <ItemGroup>
+            <ThirdPartyFiles Include="$(MSBuildThisFileDirectory)/backend/Lib/**/*"/>
+        </ItemGroup>
+        <Copy SourceFiles="@(ThirdPartyFiles)"
+              DestinationFiles="@(ThirdPartyFiles->'$(DllSaveDir)/%(RecursiveDir)%(Filename)%(Extension)')"
+              SkipUnchangedFiles="true"/>
+        <Error Condition="!Exists('$(DllSaveDir)')" Text="Failed to create output directory: $(DllSaveDir)"/>
+    </Target>
+</Project>

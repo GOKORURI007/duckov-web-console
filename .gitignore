@@ -1,0 +1,12 @@
+bin/
+obj/
+/packages/
+riderModule.iml
+/_ReSharper.Caches/
+node_modules/
+build/
+dist/
+frontend_bak/
+.idea/
+.kiro/
+.trae/

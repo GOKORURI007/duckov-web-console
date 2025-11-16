@@ -1,0 +1,292 @@
+@import "tailwindcss";
+
+@plugin "tailwindcss-animate";
+@plugin "daisyui" {
+    themes: all;
+    exclude: properties;
+}
+
+@plugin "daisyui/theme" {
+    name: "darkcus";
+    default: true; /* set as default */
+    prefersdark: true; /* set as default dark mode (prefers-color-scheme:dark) */
+    color-scheme: dark; /* color of browser-provided UI */
+    --color-base-100: oklch(32% 0.041 259);
+    --color-base-200: oklch(24% 0.041 259);
+    --color-base-300: oklch(16% 0.041 259);
+    --color-base-content: oklch(98% 0.041 259);
+
+    --color-primary: oklch(58% 0.106 227);
+    --color-primary-content: oklch(98% 0.01 240);
+
+    --color-secondary: oklch(58% 0.106 347);
+    --color-secondary-content: oklch(98% 0.01 200);
+
+    --color-accent: oklch(58% 0.106 107);
+    --color-accent-content: oklch(98% 0.01 160);
+
+    --color-neutral: oklch(50% 0.05 240);
+    --color-neutral-content: oklch(98% 0.01 240);
+
+    --color-cmd: oklch(45% 0.098 313);
+    --color-cmd-base: oklch(45% 0.098 313);
+    --color-cmd-100: oklch(93% 0.098 313);
+    --color-cmd-200: oklch(85% 0.098 313);
+    --color-cmd-300: oklch(77% 0.098 313);
+    --color-cmd-400: oklch(69% 0.098 313);
+    --color-cmd-500: oklch(61% 0.098 313);
+    --color-cmd-600: oklch(53% 0.098 313);
+    --color-cmd-700: oklch(45% 0.098 313);
+    --color-cmd-800: oklch(37% 0.098 313);
+    --color-cmd-900: oklch(29% 0.098 313);
+    --color-cmd-content: oklch(98% 0.01 240);
+    --color-debug: oklch(45% 0.05 240);
+    --color-debug-base: oklch(45% 0.05 240);
+    --color-debug-100: oklch(93% 0.05 240);
+    --color-debug-200: oklch(85% 0.05 240);
+    --color-debug-300: oklch(77% 0.05 240);
+    --color-debug-400: oklch(69% 0.05 240);
+    --color-debug-500: oklch(61% 0.05 240);
+    --color-debug-600: oklch(53% 0.05 240);
+    --color-debug-700: oklch(45% 0.05 240);
+    --color-debug-800: oklch(37% 0.05 240);
+    --color-debug-900: oklch(29% 0.05 240);
+    --color-debug-content: oklch(98% 0.01 240);
+    --color-info: oklch(45% 0.2 220);
+    --color-info-base: oklch(45% 0.2 220);
+    --color-info-100: oklch(93% 0.2 220);
+    --color-info-200: oklch(85% 0.2 220);
+    --color-info-300: oklch(77% 0.2 220);
+    --color-info-400: oklch(69% 0.2 220);
+    --color-info-500: oklch(61% 0.2 220);
+    --color-info-600: oklch(53% 0.2 220);
+    --color-info-700: oklch(45% 0.2 220);
+    --color-info-800: oklch(37% 0.2 220);
+    --color-info-900: oklch(29% 0.2 220);
+    --color-info-content: oklch(98% 0.01 220);
+    --color-success: oklch(45% 0.2 140);
+    --color-success-base: oklch(45% 0.2 140);
+    --color-success-100: oklch(93% 0.2 140);
+    --color-success-200: oklch(85% 0.2 140);
+    --color-success-300: oklch(77% 0.2 140);
+    --color-success-400: oklch(69% 0.2 140);
+    --color-success-500: oklch(61% 0.2 140);
+    --color-success-600: oklch(53% 0.2 140);
+    --color-success-700: oklch(45% 0.2 140);
+    --color-success-800: oklch(37% 0.2 140);
+    --color-success-900: oklch(29% 0.2 140);
+    --color-success-content: oklch(98% 0.01 140);
+    --color-warning: oklch(45% 0.2 80);
+    --color-warning-base: oklch(45% 0.2 80);
+    --color-warning-100: oklch(93% 0.2 80);
+    --color-warning-200: oklch(85% 0.2 80);
+    --color-warning-300: oklch(77% 0.2 80);
+    --color-warning-400: oklch(69% 0.2 80);
+    --color-warning-500: oklch(61% 0.2 80);
+    --color-warning-600: oklch(53% 0.2 80);
+    --color-warning-700: oklch(45% 0.2 80);
+    --color-warning-800: oklch(37% 0.2 80);
+    --color-warning-900: oklch(29% 0.2 80);
+    --color-warning-content: oklch(98% 0.01 80);
+    --color-error: oklch(45% 0.2 30);
+    --color-error-base: oklch(45% 0.2 30);
+    --color-error-100: oklch(93% 0.2 30);
+    --color-error-200: oklch(85% 0.2 30);
+    --color-error-300: oklch(77% 0.2 30);
+    --color-error-400: oklch(69% 0.2 30);
+    --color-error-500: oklch(61% 0.2 30);
+    --color-error-600: oklch(53% 0.2 30);
+    --color-error-700: oklch(45% 0.2 30);
+    --color-error-800: oklch(37% 0.2 30);
+    --color-error-900: oklch(29% 0.2 30);
+    --color-error-content: oklch(98% 0.01 30);
+
+    /* border radius */
+    --radius-selector: 1rem;
+    --radius-field: 0.25rem;
+    --radius-box: 0.5rem;
+
+    /* base sizes */
+    --size-selector: 0.25rem;
+    --size-field: 0.25rem;
+
+    /* border size */
+    --border: 1px;
+
+    /* effects */
+    --depth: 1;
+    --noise: 0;
+}
+
+@plugin "daisyui/theme" {
+    name: "lightcus";
+    default: false; /* set as default */
+    prefersdark: false; /* set as default dark mode (prefers-color-scheme:dark) */
+    color-scheme: light; /* color of browser-provided UI */
+    --color-base-100: oklch(98% 0.01 259);
+    --color-base-200: oklch(92% 0.01 259);
+    --color-base-300: oklch(86% 0.01 259);
+    --color-base-content: oklch(16% 0.041 259);
+
+    --color-primary: oklch(88% 0.064 227);
+    --color-primary-content: oklch(16% 0.01 240);
+
+    --color-secondary: oklch(88% 0.064 347);
+    --color-secondary-content: oklch(16% 0.01 200);
+
+    --color-accent: oklch(88% 0.064 107);
+    --color-accent-content: oklch(16% 0.01 160);
+
+    --color-neutral: oklch(50% 0.05 240);
+    --color-neutral-content: oklch(16% 0.01 240);
+
+    --color-cmd: oklch(70% 0.098 313);
+    --color-cmd-base: oklch(70% 0.098 313);
+    --color-cmd-100: oklch(94% 0.098 313);
+    --color-cmd-200: oklch(86% 0.098 313);
+    --color-cmd-300: oklch(78% 0.098 313);
+    --color-cmd-400: oklch(70% 0.098 313);
+    --color-cmd-500: oklch(62% 0.098 313);
+    --color-cmd-600: oklch(54% 0.098 313);
+    --color-cmd-700: oklch(46% 0.098 313);
+    --color-cmd-800: oklch(38% 0.098 313);
+    --color-cmd-900: oklch(30% 0.098 313);
+    --color-cmd-content: oklch(16% 0.01 240);
+    --color-debug: oklch(70% 0.05 240);
+    --color-debug-base: oklch(70% 0.05 240);
+    --color-debug-100: oklch(94% 0.05 240);
+    --color-debug-200: oklch(86% 0.05 240);
+    --color-debug-300: oklch(78% 0.05 240);
+    --color-debug-400: oklch(70% 0.05 240);
+    --color-debug-500: oklch(62% 0.05 240);
+    --color-debug-600: oklch(54% 0.05 240);
+    --color-debug-700: oklch(46% 0.05 240);
+    --color-debug-800: oklch(38% 0.05 240);
+    --color-debug-900: oklch(30% 0.05 240);
+    --color-debug-content: oklch(16% 0.01 240);
+    --color-info: oklch(70% 0.2 220);
+    --color-info-base: oklch(70% 0.2 220);
+    --color-info-100: oklch(94% 0.2 220);
+    --color-info-200: oklch(86% 0.2 220);
+    --color-info-300: oklch(78% 0.2 220);
+    --color-info-400: oklch(70% 0.2 220);
+    --color-info-500: oklch(62% 0.2 220);
+    --color-info-600: oklch(54% 0.2 220);
+    --color-info-700: oklch(46% 0.2 220);
+    --color-info-800: oklch(38% 0.2 220);
+    --color-info-900: oklch(30% 0.2 220);
+    --color-info-content: oklch(16% 0.01 220);
+    --color-success: oklch(70% 0.2 140);
+    --color-success-base: oklch(70% 0.2 140);
+    --color-success-100: oklch(94% 0.2 140);
+    --color-success-200: oklch(86% 0.2 140);
+    --color-success-300: oklch(78% 0.2 140);
+    --color-success-400: oklch(70% 0.2 140);
+    --color-success-500: oklch(62% 0.2 140);
+    --color-success-600: oklch(54% 0.2 140);
+    --color-success-700: oklch(46% 0.2 140);
+    --color-success-800: oklch(38% 0.2 140);
+    --color-success-900: oklch(30% 0.2 140);
+    --color-success-content: oklch(16% 0.01 140);
+    --color-warning: oklch(70% 0.2 80);
+    --color-warning-base: oklch(70% 0.2 80);
+    --color-warning-100: oklch(94% 0.2 80);
+    --color-warning-200: oklch(86% 0.2 80);
+    --color-warning-300: oklch(78% 0.2 80);
+    --color-warning-400: oklch(70% 0.2 80);
+    --color-warning-500: oklch(62% 0.2 80);
+    --color-warning-600: oklch(54% 0.2 80);
+    --color-warning-700: oklch(46% 0.2 80);
+    --color-warning-800: oklch(38% 0.2 80);
+    --color-warning-900: oklch(30% 0.2 80);
+    --color-warning-content: oklch(16% 0.05 80);
+    --color-error: oklch(70% 0.2 30);
+    --color-error-base: oklch(70% 0.2 30);
+    --color-error-100: oklch(94% 0.2 30);
+    --color-error-200: oklch(86% 0.2 30);
+    --color-error-300: oklch(78% 0.2 30);
+    --color-error-400: oklch(70% 0.2 30);
+    --color-error-500: oklch(62% 0.2 30);
+    --color-error-600: oklch(54% 0.2 30);
+    --color-error-700: oklch(46% 0.2 30);
+    --color-error-800: oklch(38% 0.2 30);
+    --color-error-900: oklch(30% 0.2 30);
+    --color-error-content: oklch(16% 0.01 30);
+
+    /* border radius */
+    --radius-selector: 1rem;
+    --radius-field: 0.25rem;
+    --radius-box: 0.5rem;
+
+    /* base sizes */
+    --size-selector: 0.25rem;
+    --size-field: 0.25rem;
+
+    /* border size */
+    --border: 1px;
+
+    /* effects */
+    --depth: 1;
+    --noise: 0;
+}
+
+/* 定义全局 CSS 变量，确保 Tailwind CSS 能够识别自定义颜色 */
+@theme inline {
+    --color-cmd-100: var(--color-cmd-100);
+    --color-cmd-200: var(--color-cmd-200);
+    --color-cmd-300: var(--color-cmd-300);
+    --color-cmd-400: var(--color-cmd-400);
+    --color-cmd-500: var(--color-cmd-500);
+    --color-cmd-600: var(--color-cmd-600);
+    --color-cmd-700: var(--color-cmd-700);
+    --color-cmd-800: var(--color-cmd-800);
+    --color-cmd-900: var(--color-cmd-900);
+    --color-cmd-base: var(--color-cmd-base);
+    --color-cmd-content: var(--color-cmd-content);
+    --color-debug-100: var(--color-debug-100);
+    --color-debug-200: var(--color-debug-200);
+    --color-debug-300: var(--color-debug-300);
+    --color-debug-400: var(--color-debug-400);
+    --color-debug-500: var(--color-debug-500);
+    --color-debug-600: var(--color-debug-600);
+    --color-debug-700: var(--color-debug-700);
+    --color-debug-800: var(--color-debug-800);
+    --color-debug-900: var(--color-debug-900);
+    --color-debug-base: var(--color-debug-base);
+    --color-debug-content: var(--color-debug-content);
+    --color-info-100: var(--color-info-100);
+    --color-info-200: var(--color-info-200);
+    --color-info-300: var(--color-info-300);
+    --color-info-400: var(--color-info-400);
+    --color-info-500: var(--color-info-500);
+    --color-info-600: var(--color-info-600);
+    --color-info-700: var(--color-info-700);
+    --color-info-800: var(--color-info-800);
+    --color-info-900: var(--color-info-900);
+    --color-info-base: var(--color-info-base);
+    --color-info-content: var(--color-info-content);
+    --color-warning-100: var(--color-warning-100);
+    --color-warning-200: var(--color-warning-200);
+    --color-warning-300: var(--color-warning-300);
+    --color-warning-400: var(--color-warning-400);
+    --color-warning-500: var(--color-warning-500);
+    --color-warning-600: var(--color-warning-600);
+    --color-warning-700: var(--color-warning-700);
+    --color-warning-800: var(--color-warning-800);
+    --color-warning-900: var(--color-warning-900);
+    --color-warning-base: var(--color-warning-base);
+    --color-warning-content: var(--color-warning-content);
+    --color-error-100: var(--color-error-100);
+    --color-error-200: var(--color-error-200);
+    --color-error-300: var(--color-error-300);
+    --color-error-400: var(--color-error-400);
+    --color-error-500: var(--color-error-500);
+    --color-error-600: var(--color-error-600);
+    --color-error-700: var(--color-error-700);
+    --color-error-800: var(--color-error-800);
+    --color-error-900: var(--color-error-900);
+    --color-error-base: var(--color-error-base);
+    --color-error-content: var(--color-error-content);
+}
+
+@custom-variant dark (&:where([data-theme=darkcus], [data-theme=darkcus] *));

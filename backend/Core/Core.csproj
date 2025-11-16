@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <PropertyGroup>
+        <ModuleName>Core</ModuleName>
+        <AssemblyName>$(ModName)</AssemblyName>
+        <RootNamespace>$(ModName)</RootNamespace>
+    </PropertyGroup>
+
+    <!-- 警告！这个 Target 会用新生成的 Mod 文件覆盖掉鸭科夫本地 Mod 目录下本 Mod 的所有文件！谨慎使用！-->
+    <Target Name="DeployMod" AfterTargets="CopyDll">
+        <MakeDir Directories="$(ModDeployDir)"/>
+        <ItemGroup>
+            <ModFiles Include="$(DllSaveDir)/**/*"/>
+        </ItemGroup>
+        <Copy SourceFiles="@(ModFiles)"
+              DestinationFiles="@(ModFiles->'$(ModDeployDir)/%(RecursiveDir)%(Filename)%(Extension)')"
+              SkipUnchangedFiles="true"/>
+        <Error Condition="!Exists('$(ModDeployDir)')" Text="Failed to create output directory: $(ModDeployDir)"/>
+    </Target>
+</Project>
